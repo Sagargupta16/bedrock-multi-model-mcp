@@ -154,6 +154,10 @@ test("structured_output is flagged exactly on the models that accepted it live",
     "us.amazon.nova-2-lite-v1:0",
     "amazon.nova-lite-v1:0",
     "amazon.nova-micro-v1:0",
+    // Never probed: every call on 2026-12-22 was throttled, so not flagged.
+    "us.openai.gpt-6.3-astra",
+    "us.amazon.ergo-1.0",
+    "us.moonshotai.kimi-k3.1",
   ]);
   for (const m of TEXT_MODELS) {
     assert.equal(

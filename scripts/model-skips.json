@@ -465,17 +465,6 @@
       "reason": "baseline 2026-11-20: not in the catalog when the watcher was added"
     },
     {
-      "card": "model-card-moonshot-ai-kimi-k3-1-highspeed",
-      "name": "Kimi K3.1 Pro - Highspeed",
-      "ids": [
-        "moonshotai.kimi-k3.1",
-        "us.moonshotai.kimi-k3.1",
-        "in.moonshotai.kimi-k3.1",
-        "global.moonshotai.kimi-k3.1"
-      ],
-      "reason": "throttled on the test account 2026-11-10 and 2026-11-20; re-probe before adding"
-    },
-    {
       "card": "model-card-nvidia-nemotron-nano-3-30b",
       "name": "Nemotron Nano 3 30B",
       "ids": [

@@ -15,7 +15,7 @@ ask a second model for a review, run the same prompt across five models side by 
 a judge model score those answers blind, or generate and edit an image, without leaving
 the chat or writing SDK code.
 
-At a glance: 35 text models from 11 providers, 3 image models, 13 image-editing services,
+At a glance: 38 text models from 11 providers, 3 image models, 13 image-editing services,
 1 video model and 3 embedding models, all defined as data in [src/data/](src/data/) and
 validated at startup.
 The 26 text models in the 2026-10-18 [benchmark](#benchmark) answered every call. Since
@@ -23,7 +23,11 @@ that run, Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 and, in 0.7.0, twelve models
 OpenAI, xAI, Moonshot AI, Google, MiniMax, NVIDIA, Mistral and Qwen joined the registry, while the
 five models AWS moved to Legacy on 2026-09-30 (Llama 4 Maverick and Scout, Llama 3.3 70B,
 Devstral 2, DeepSeek R1) left it. 0.8.0 added Claude Fable 5.2, GPT-6 Astra and GPT-6 Luna, and 0.9.0 moved to GPT-6.2 Astra and GPT-6.2 Sol. 0.10.0 moved to Claude Opus 5.6 and
-Sonnet 5.6.
+Sonnet 5.6 and added GPT-6.3 Astra, Amazon Ergo-1.0 and Kimi K3.1 Pro - Highspeed.
+
+Those last three were added from their AWS model cards without a successful live call: the
+probe account was rate-limited on each (2026-12-22). They take no `schema` or `effort`
+until a probe confirms it.
 
 AWS lists every Stability AI image model and image-editing service as Legacy, with end of
 life on 2027-05-09. New accounts cannot use Legacy models, so `bedrock_generate_image` and
@@ -73,11 +77,11 @@ Model data lives in [src/data/](src/data/) (`text-models.json`, `image-models.js
 | Provider | Models | Aliases |
 |----------|--------|---------|
 | Anthropic | Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 (current); Fable 5.1, Opus 5.5 / 4.6, Sonnet 5.5 / 4.6, Haiku 4.5 (previous-gen) | `fable`, `claude-opus`, `claude-sonnet`, `claude-haiku` |
-| OpenAI | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, GPT-OSS 120B, GPT-OSS 20B | `gpt-astra`, `gpt-sol`, `gpt-terra`, `gpt-luna`, `gpt-oss`, `gpt-oss-20b` |
+| OpenAI | GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, GPT-OSS 120B, GPT-OSS 20B | `gpt-6.3-astra`, `gpt-astra`, `gpt-sol`, `gpt-terra`, `gpt-luna`, `gpt-oss`, `gpt-oss-20b` |
 | xAI | Grok 4.7 | `grok` |
-| Moonshot AI | Kimi K3 | `kimi` |
+| Moonshot AI | Kimi K3, Kimi K3.1 Pro - Highspeed | `kimi`, `kimi-k3.1` |
 | Mistral | Mistral Large 3, Ministral 3 14B, Magistral Small, Pixtral Large | `mistral-large`, `ministral`, `magistral`, `pixtral` |
-| Amazon | Nova Pro, Nova 2 Lite, Nova Lite, Nova Micro | `nova-pro`, `nova2-lite`, `nova-lite`, `nova-micro` |
+| Amazon | Ergo-1.0, Nova Pro, Nova 2 Lite, Nova Lite, Nova Micro | `ergo`, `nova-pro`, `nova2-lite`, `nova-lite`, `nova-micro` |
 | Qwen | Qwen3 Coder Next, Qwen3 VL 235B, Qwen3 Next 80B A3B | `qwen-coder`, `qwen-vl`, `qwen-next` |
 | DeepSeek | DeepSeek V3.2 | `deepseek` |
 | Google | Gemma 4 31B, Gemma 4 26B A4B, Gemma 4 E2B (bedrock-mantle) | `gemma`, `gemma-4-26b`, `gemma-4-e2b` |
@@ -93,13 +97,12 @@ endpoint, but this server does not sign mantle requests.
 
 Listed on Bedrock but not in the registry: GLM 5.3 and 5.4, Claude Mythos and the Daybreak
 GPT-6 models (access is gated per account; GLM 5.3 and Mythos 5.1 failed the 2026-11-01
-probe, GLM 5.4 and Daybreak Blue Sol the 2026-12-22 one), Amazon Ergo-1.0 (throttled on
-2026-12-22), Kimi K3.1 Pro - Highspeed
-(launched 2026-11-04; every probe call on 2026-11-10 and 2026-11-20 was throttled), and Grok 4.3 (answers
+probe, GLM 5.4 and Daybreak Blue Sol the 2026-12-22 one), and Grok 4.3 (answers
 on bedrock-mantle, but Grok 4.7 supersedes it). AWS lists no Active Meta model.
 
 Bare-tier aliases (`fable`, `claude-opus`, `claude-sonnet`, `claude-haiku`, `gpt-astra`,
-`gpt-sol`, `gpt-terra`, `gpt-luna`) track the current model in that tier; version-pinned
+`gpt-sol`, `gpt-terra`, `gpt-luna`) track the current model in that tier (`gpt-astra` stays
+on GPT-6.2 Astra until GPT-6.3 Astra has passed a live probe); version-pinned
 aliases (`fable-5.1`, `claude-opus-5.5`, `claude-sonnet-5.5`, `claude-haiku-4.5`,
 `claude-opus-4.6`, `claude-sonnet-4.6`) keep the previous generations reachable. AWS
 announced Claude Opus 5.5 on Bedrock on 2026-09-22, Sonnet 5.5 on 2026-09-28, Haiku 5.5 on

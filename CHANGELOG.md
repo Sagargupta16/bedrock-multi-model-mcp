@@ -7,6 +7,11 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Claude Opus 5.6 (`us.anthropic.claude-opus-5-6`) and Claude Sonnet 5.6 (`us.anthropic.claude-sonnet-5-6`), on Bedrock since 2026-12-21. Both were live-probed on 2026-12-22: they take `schema` and `effort` from `low` to `max`, and reject `temperature`, so they are flagged `noTemperature`.
+- GPT-6.3 Astra (`us.openai.gpt-6.3-astra`, alias `gpt-6.3-astra`), Amazon Ergo-1.0 (`us.amazon.ergo-1.0`, alias `ergo`) and Kimi K3.1 Pro - Highspeed (`us.moonshotai.kimi-k3.1`, alias `kimi-k3.1`). Added from their AWS model cards: every live call on 2026-12-22 was rate-limited on the probe account, so they take no `schema` or `effort`, and `temperature` is not sent. `gpt-astra` still resolves to GPT-6.2 Astra.
+
+### Fixed
+
+- The new-model watcher also reads each provider's page. It missed GPT-6.3 Astra, which AWS listed on the OpenAI page and not on the card index.
 
 ### Changed
 
