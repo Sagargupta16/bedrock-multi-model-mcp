@@ -94,7 +94,18 @@ try {
 } catch (error) {
   fail(`Could not fetch the model card index: ${error.message}`);
 }
-const slugs = [...new Set([...index.matchAll(/\]\((model-card-[a-z0-9-]+)\.md\)/g)].map((m) => m[1]))];
+const links = (page, pattern) => [...page.matchAll(pattern)].map((m) => m[1]);
+const CARD_LINK = /\]\((model-card-[a-z0-9-]+)\.md\)/g;
+// The index lags: GPT-6.3 Astra was only on the OpenAI page (seen 2026-12-22),
+// so every provider page is read too.
+const providerPages = [...new Set(links(index, /\]\((model-cards-[a-z0-9-]+)\.md\)/g))];
+let providers;
+try {
+  providers = await Promise.all(providerPages.map((p) => fetchText(`${BASE}${p}.md`)));
+} catch (error) {
+  fail(`Could not fetch a provider page: ${error.message}`);
+}
+const slugs = [...new Set([index, ...providers].flatMap((page) => links(page, CARD_LINK)))];
 if (slugs.length === 0) fail(`No model card links found on ${INDEX}; the page format changed, update this parser.`);
 
 const cards = [];

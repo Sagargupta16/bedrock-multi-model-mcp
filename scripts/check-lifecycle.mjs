@@ -8,6 +8,9 @@
 // AWS: "New customers can't use Legacy models and existing customers may lose
 // access to Legacy models after 15 days of inactivity." So a Legacy entry is
 // already broken for new users, months before its EOL date.
+//
+// The one exception is scripts/lifecycle-allow.json: the ids listed there are
+// reported but do not fail the run before their `until` date (YYYY-MM-DD, UTC).
 
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -40,13 +43,19 @@ if (listings.size === 0) {
   throw new Error(`No "Model ID" entries found on ${PAGE}; the page format changed, update this parser.`);
 }
 
+const allowPath = new URL("./lifecycle-allow.json", import.meta.url);
+const today = new Date().toISOString().slice(0, 10);
+const allowed = new Map(JSON.parse(readFileSync(allowPath, "utf-8")).allow.map((a) => [a.id, a.until]));
+const isAllowed = (m) => today < (allowed.get(m.id) ?? "");
+
 const hits = registry.filter((m) => listings.has(baseId(m.id)));
 console.log(`${registry.length} registry models checked against ${listings.size} Legacy/EOL listings on the AWS page.`);
 for (const m of hits) {
   const { legacy, eol } = listings.get(baseId(m.id));
-  console.log(`  ${m.file}: ${m.name} (${m.id}) - Legacy ${legacy ?? "?"}, EOL ${eol ?? "?"}`);
+  const note = isAllowed(m) ? ` (allowed until ${allowed.get(m.id)})` : "";
+  console.log(`  ${m.file}: ${m.name} (${m.id}) - Legacy ${legacy ?? "?"}, EOL ${eol ?? "?"}${note}`);
 }
-if (hits.length > 0) {
+if (hits.some((m) => !isAllowed(m))) {
   console.log("Remove these entries (CONTRIBUTING.md, 'Only ACTIVE models').");
   process.exitCode = 1;
 }

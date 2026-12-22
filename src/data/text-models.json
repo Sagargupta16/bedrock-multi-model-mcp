@@ -52,14 +52,14 @@
     }
   },
   {
-    "id": "us.anthropic.claude-opus-5-5",
-    "name": "Claude Opus 5.5",
+    "id": "us.anthropic.claude-opus-5-6",
+    "name": "Claude Opus 5.6",
     "provider": "Anthropic",
     "useCase": "Recommended starting point, 1M context, thinking always on (effort defaults to medium)",
     "aliases": [
       "claude-opus",
-      "opus-5.5",
-      "claude-opus-5.5"
+      "opus-5.6",
+      "claude-opus-5.6"
     ],
     "capabilities": [
       "text",
@@ -78,13 +78,13 @@
     }
   },
   {
-    "id": "us.anthropic.claude-opus-5",
-    "name": "Claude Opus 5",
+    "id": "us.anthropic.claude-opus-5-5",
+    "name": "Claude Opus 5.5",
     "provider": "Anthropic",
     "useCase": "Previous-gen Opus, 1M context",
     "aliases": [
-      "opus-5",
-      "claude-opus-5"
+      "opus-5.5",
+      "claude-opus-5.5"
     ],
     "capabilities": [
       "text",
@@ -98,8 +98,8 @@
     "noTemperature": true,
     "effort": true,
     "price": {
-      "input": 5.5,
-      "output": 27.5
+      "input": 4.4,
+      "output": 22
     }
   },
   {
@@ -125,14 +125,14 @@
     }
   },
   {
-    "id": "us.anthropic.claude-sonnet-5-5",
-    "name": "Claude Sonnet 5.5",
+    "id": "us.anthropic.claude-sonnet-5-6",
+    "name": "Claude Sonnet 5.6",
     "provider": "Anthropic",
     "useCase": "Best combination of speed and intelligence, 1M context",
     "aliases": [
       "claude-sonnet",
-      "sonnet-5.5",
-      "claude-sonnet-5.5"
+      "sonnet-5.6",
+      "claude-sonnet-5.6"
     ],
     "capabilities": [
       "text",
@@ -151,12 +151,13 @@
     }
   },
   {
-    "id": "us.anthropic.claude-sonnet-5",
-    "name": "Claude Sonnet 5",
+    "id": "us.anthropic.claude-sonnet-5-5",
+    "name": "Claude Sonnet 5.5",
     "provider": "Anthropic",
     "useCase": "Previous-gen balanced, 1M context",
     "aliases": [
-      "claude-sonnet-5"
+      "sonnet-5.5",
+      "claude-sonnet-5.5"
     ],
     "capabilities": [
       "text",
@@ -531,6 +532,23 @@
     }
   },
   {
+    "id": "us.moonshotai.kimi-k3.1",
+    "name": "Kimi K3.1 Pro - Highspeed",
+    "provider": "Moonshot AI",
+    "useCase": "Faster Kimi K3.1, 1M context",
+    "aliases": [
+      "kimi-k3.1"
+    ],
+    "capabilities": [
+      "text",
+      "vision",
+      "streaming",
+      "reasoning"
+    ],
+    "maxTokens": 16384,
+    "noTemperature": true
+  },
+  {
     "id": "minimax.minimax-m2.5",
     "name": "MiniMax M2.5",
     "provider": "MiniMax",
@@ -570,6 +588,28 @@
     "price": {
       "input": 0.15,
       "output": 0.65
+    }
+  },
+  {
+    "id": "us.amazon.ergo-1.0",
+    "name": "Amazon Ergo-1.0",
+    "provider": "Amazon",
+    "useCase": "Open-weight model for agentic coding, 1M context",
+    "aliases": [
+      "ergo",
+      "ergo-1.0"
+    ],
+    "capabilities": [
+      "text",
+      "tool_use",
+      "streaming",
+      "reasoning"
+    ],
+    "maxTokens": 16384,
+    "noTemperature": true,
+    "price": {
+      "input": 1.1,
+      "output": 3.3
     }
   },
   {
@@ -647,6 +687,27 @@
     "price": {
       "input": 0.035,
       "output": 0.14
+    }
+  },
+  {
+    "id": "us.openai.gpt-6.3-astra",
+    "name": "GPT-6.3 Astra",
+    "provider": "OpenAI",
+    "useCase": "OpenAI's newest frontier model, 1M context",
+    "aliases": [
+      "gpt-6.3-astra"
+    ],
+    "capabilities": [
+      "text",
+      "vision",
+      "streaming",
+      "reasoning"
+    ],
+    "maxTokens": 16384,
+    "noTemperature": true,
+    "price": {
+      "input": 8.8,
+      "output": 44
     }
   },
   {

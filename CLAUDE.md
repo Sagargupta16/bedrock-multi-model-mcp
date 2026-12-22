@@ -41,6 +41,7 @@ npm run lint     # tsc --noEmit
 - Suites: `src/models.test.ts` (registries, measured `effort` / `structured_output` flags, server.json/package.json sync), `src/judge.test.ts` (bedrock_judge with an injected fake converse), `src/panel.test.ts` (bedrock_panel: role and seat resolution, each model's view, failed turns, with an injected fake converse), `src/bedrock/converse.test.ts` (request building: outputConfig, option rejection, JSON reply parsing), `src/doctor.test.ts` (bedrock_doctor status classes), `src/files.test.ts` (the `files` root, limits and refusals), `src/cost.test.ts` (estimates and totals), `src/prompts.test.ts` (MCP prompts), `src/conversation.test.ts` (conversation store limits and expiry) and `src/bedrock/media.test.ts` (Luma keyframe bodies, image reader, Titan and Cohere embed bodies). Tests run against compiled `dist/`, so build first (`npm run test` handles it). `tsc` never deletes outputs, so after removing a source file run `npm run clean` or a stale `dist/*.test.js` keeps running.
 - `npm run benchmark` makes live, billed Bedrock calls; `node scripts/benchmark.mjs --from docs/benchmark/results.json` only re-renders the table.
 - `npm run lifecycle` checks every registry id against AWS's public Legacy/EOL page (no credentials, no billing).
+- A card can be missing from the index page and listed only on its provider page (GPT-6.3 Astra, 2026-12-22), so the watcher reads both.
 - `npm run new-models` lists Bedrock model cards that are neither in the catalog nor in `scripts/model-skips.json` (reads AWS docs pages, no credentials, no billing; exit 2 when the index or over 10 percent of the cards failed to fetch). `npm run pack:mcpb` builds, then writes `bedrock-multi-model-mcp-<version>.mcpb` into the repo root (gitignored).
 
 ## Entry points
@@ -54,7 +55,7 @@ npm run lint     # tsc --noEmit
 - `src/models.ts` -- loads + validates registry data, resolves aliases.
 - `src/types.ts` -- Zod schemas the registries are validated against at load time.
 - `src/bedrock/client.ts` -- shared region/auth config, one cached SDK client per region, and the empty-bearer-token guard.
-- `scripts/check-lifecycle.mjs` + `.github/workflows/lifecycle.yml` -- weekly (and on registry PRs) check that no registry model is Legacy or EOL on AWS.
+- `scripts/check-lifecycle.mjs` + `.github/workflows/lifecycle.yml` -- weekly (and on registry PRs) check that no registry model is Legacy or EOL on AWS. `scripts/lifecycle-allow.json` lists the 16 Stability entries kept until their 2027-05-09 EOL (his call, 2026-12-22); on that day the check fails and they come out.
 - `src/judge.ts` -- bedrock_judge: shuffled blind labels, judge prompt, verdict parsing, report formatting.
 - `src/panel.ts` -- bedrock_panel: role presets, the three `level` panels (aliases, checked against the registry by `panel.test.ts`), each model's single-message view of the discussion, sequential rounds, optional moderator summary. `converse()` takes one prompt string, so own turns are marked `(you)` inside the user message instead of being assistant turns.
 - `server.json` + `.github/workflows/release.yml` -- MCP Registry metadata and the tag-triggered npm + registry publish (OIDC, no stored tokens). The npm step skips a version npm already has, and a read-only step waits until npm serves the version before `mcp-publisher publish` (the registry rejected v0.7.1 two seconds after npm publish).
@@ -101,7 +102,7 @@ npm run lint     # tsc --noEmit
 
 - `bedrock_ask` -- prompt one text model (alias or full model ID, or `level` instead of `model`); `schema` for JSON output, `effort` for thinking depth (Claude, GPT-6.x, Grok 4.7, Kimi K3, Gemma 4), `files` for local text files, `conversation_id` for follow-ups. The header shows an estimated cost.
 - `bedrock_compare` -- same prompt to 2-5 models side by side (or `level` for three); takes `schema`, `effort` and `files`.
-- `bedrock_judge` -- 2-5 models answer (or `level` for three), a judge model (default claude-opus, Opus 5.5) scores them blind and picks a winner; the verdict uses structured output when the judge supports it. Takes `files`; `level` never changes the judge.
+- `bedrock_judge` -- 2-5 models answer (or `level` for three), a judge model (default claude-opus, Opus 5.6) scores them blind and picks a winner; the verdict uses structured output when the judge supports it. Takes `files`; `level` never changes the judge.
 - `bedrock_doctor` -- one small billed call per text model (or the `models` given); status ok / throttled / denied / invalid / error.
 - `bedrock_panel` -- 2-5 models discuss one prompt in turn, each seeing the earlier turns; optional `roles`, `rounds` (1-3), `summarize` (moderator model) and `level` (`cheap` / `medium` / `intense` default panels of three); takes `files`.
 - `bedrock_generate_image` / `bedrock_generate_video` + `bedrock_video_status` -- media generation; the video tool takes `start_image_path` and `end_image_path` (Luma Ray 2 keyframes, JPEG or PNG, 512 to 4096 pixels a side).
