@@ -101,7 +101,7 @@ npm run lint     # tsc --noEmit
 
 - `bedrock_ask` -- prompt one text model (alias or full model ID, or `level` instead of `model`); `schema` for JSON output, `effort` for thinking depth (Claude, GPT-6.x, Grok 4.7, Kimi K3, Gemma 4), `files` for local text files, `conversation_id` for follow-ups. The header shows an estimated cost.
 - `bedrock_compare` -- same prompt to 2-5 models side by side (or `level` for three); takes `schema`, `effort` and `files`.
-- `bedrock_judge` -- 2-5 models answer (or `level` for three), a judge model (default claude-opus, Opus 5.5) scores them blind and picks a winner; the verdict uses structured output when the judge supports it. Takes `files`; `level` never changes the judge.
+- `bedrock_judge` -- 2-5 models answer (or `level` for three), a judge model (default claude-opus, Opus 5.6) scores them blind and picks a winner; the verdict uses structured output when the judge supports it. Takes `files`; `level` never changes the judge.
 - `bedrock_doctor` -- one small billed call per text model (or the `models` given); status ok / throttled / denied / invalid / error.
 - `bedrock_panel` -- 2-5 models discuss one prompt in turn, each seeing the earlier turns; optional `roles`, `rounds` (1-3), `summarize` (moderator model) and `level` (`cheap` / `medium` / `intense` default panels of three); takes `files`.
 - `bedrock_generate_image` / `bedrock_generate_video` + `bedrock_video_status` -- media generation; the video tool takes `start_image_path` and `end_image_path` (Luma Ray 2 keyframes, JPEG or PNG, 512 to 4096 pixels a side).

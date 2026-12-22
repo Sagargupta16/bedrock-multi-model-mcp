@@ -22,7 +22,12 @@ The 26 text models in the 2026-10-18 [benchmark](#benchmark) answered every call
 that run, Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 and, in 0.7.0, twelve models from
 OpenAI, xAI, Moonshot AI, Google, MiniMax, NVIDIA, Mistral and Qwen joined the registry, while the
 five models AWS moved to Legacy on 2026-09-30 (Llama 4 Maverick and Scout, Llama 3.3 70B,
-Devstral 2, DeepSeek R1) left it. 0.8.0 added Claude Fable 5.2, GPT-6 Astra and GPT-6 Luna, and 0.9.0 moved to GPT-6.2 Astra and GPT-6.2 Sol.
+Devstral 2, DeepSeek R1) left it. 0.8.0 added Claude Fable 5.2, GPT-6 Astra and GPT-6 Luna, and 0.9.0 moved to GPT-6.2 Astra and GPT-6.2 Sol. 0.10.0 moved to Claude Opus 5.6 and
+Sonnet 5.6.
+
+AWS lists every Stability AI image model and image-editing service as Legacy, with end of
+life on 2027-05-09. New accounts cannot use Legacy models, so `bedrock_generate_image` and
+`bedrock_edit_image` work only for accounts that already use them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/demo/judge-dark.svg">
@@ -67,7 +72,7 @@ Model data lives in [src/data/](src/data/) (`text-models.json`, `image-models.js
 
 | Provider | Models | Aliases |
 |----------|--------|---------|
-| Anthropic | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 (current); Fable 5.1, Opus 5 / 4.6, Sonnet 5 / 4.6, Haiku 4.5 (previous-gen) | `fable`, `claude-opus`, `claude-sonnet`, `claude-haiku` |
+| Anthropic | Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 (current); Fable 5.1, Opus 5.5 / 4.6, Sonnet 5.5 / 4.6, Haiku 4.5 (previous-gen) | `fable`, `claude-opus`, `claude-sonnet`, `claude-haiku` |
 | OpenAI | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, GPT-OSS 120B, GPT-OSS 20B | `gpt-astra`, `gpt-sol`, `gpt-terra`, `gpt-luna`, `gpt-oss`, `gpt-oss-20b` |
 | xAI | Grok 4.7 | `grok` |
 | Moonshot AI | Kimi K3 | `kimi` |
@@ -86,24 +91,28 @@ tool works with them, side by side with Converse models in `bedrock_compare` and
 `bedrock_judge`. They need `AWS_BEARER_TOKEN_BEDROCK`: AWS also accepts SigV4 on that
 endpoint, but this server does not sign mantle requests.
 
-Listed on Bedrock but not in the registry: GLM 5.3 and Claude Mythos (access is gated per
-account; GLM 5.3 and Mythos 5.1 failed the 2026-11-01 probe), Kimi K3.1 Pro - Highspeed
+Listed on Bedrock but not in the registry: GLM 5.3 and 5.4, Claude Mythos and the Daybreak
+GPT-6 models (access is gated per account; GLM 5.3 and Mythos 5.1 failed the 2026-11-01
+probe, GLM 5.4 and Daybreak Blue Sol the 2026-12-22 one), Amazon Ergo-1.0 (throttled on
+2026-12-22), Kimi K3.1 Pro - Highspeed
 (launched 2026-11-04; every probe call on 2026-11-10 and 2026-11-20 was throttled), and Grok 4.3 (answers
 on bedrock-mantle, but Grok 4.7 supersedes it). AWS lists no Active Meta model.
 
 Bare-tier aliases (`fable`, `claude-opus`, `claude-sonnet`, `claude-haiku`, `gpt-astra`,
 `gpt-sol`, `gpt-terra`, `gpt-luna`) track the current model in that tier; version-pinned
-aliases (`fable-5.1`, `claude-opus-5`, `claude-sonnet-5`, `claude-haiku-4.5`,
+aliases (`fable-5.1`, `claude-opus-5.5`, `claude-sonnet-5.5`, `claude-haiku-4.5`,
 `claude-opus-4.6`, `claude-sonnet-4.6`) keep the previous generations reachable. AWS
 announced Claude Opus 5.5 on Bedrock on 2026-09-22, Sonnet 5.5 on 2026-09-28, Haiku 5.5 on
-2026-10-07 and Fable 5.2 on 2026-11-09, so the bare `claude-opus`, `claude-sonnet` and
-`claude-haiku` resolve to the 5.5 models and `fable` to Fable 5.2.
+2026-10-07, Fable 5.2 on 2026-11-09 and Opus 5.6 and Sonnet 5.6 on 2026-12-21, so the bare
+`claude-opus` and `claude-sonnet` resolve to the 5.6 models, `claude-haiku` to Haiku 5.5
+and `fable` to Fable 5.2.
 
 `temperature` is the one thing that differs across those entries. Anthropic deprecated
 `temperature` / `top_p` / `top_k` for Claude Opus 4.7 and later, where a non-default
 value returns a 400, so `text-models.json` marks those entries `noTemperature` and this
 server omits the parameter for them - the `temperature` argument is accepted but has no
-effect. The three 5.5 models return the same 400 (probed 2026-10-21), and so do GPT-6.1
+effect. The 5.5 models return the same 400 (probed 2026-10-21), as do Opus 5.6 and Sonnet
+5.6 (probed 2026-12-22), and so do GPT-6.1
 Terra, Grok 4.7 and Kimi K3 ("This model doesn't support the temperature field",
 probed 2026-11-01), Fable 5.2 and GPT-6 Luna (probed 2026-11-10) and GPT-6.2 Astra and Sol
 (probed 2026-11-20). Gemma 4 and the other open-weight models take it. Claude Haiku 4.5,
@@ -112,7 +121,7 @@ Opus 4.6 and Sonnet 4.6 still honor it, so pin
 
 The `maxTokens` value in `text-models.json` is the default output cap **this server**
 sends when a call omits `max_tokens` - deliberately below the model's own ceiling
-(Anthropic documents 128K max output for Fable 5.2 and 5.1 and the 5.5 and 5 models, 64K for
+(Anthropic documents 128K max output for Fable 5.2 and 5.1 and the 5.6 and 5.5 models, 64K for
 Haiku 4.5). Pass `max_tokens` to go higher on a single call.
 
 #### Structured output and effort
@@ -137,7 +146,8 @@ it, and so do GPT-6.1 Terra, Grok 4.7 and Kimi K3 (probed 2026-11-01), GPT-6 Lun
 2026-11-10) and GPT-6.2 Astra and Sol (probed 2026-11-20). Gemma 4
 takes `low` to `xhigh` as Chat Completions `reasoning_effort` and answers `max` with a
 400 ("not supported with this model"). Claude
-Opus 5.5 and Haiku 5.5 default to `medium`, the other Claude models to `high`. On
+Opus 5.5 and 5.6, Sonnet 5.6 and Haiku 5.5 default to `medium`, the other Claude models to
+`high`. On
 2026-10-21, "How many primes are below 100?" cost Haiku 5.5 3 output tokens at `low`
 and 60 at `max`, with the same answer. `bedrock_ask` rejects `effort` for a model that
 does not take it; `bedrock_compare` and `bedrock_judge` apply it only to the candidates
@@ -376,7 +386,7 @@ The candidates answer in parallel. The judge (default `claude-opus`, override wi
 `judge`) then sees the answers shuffled and labeled A, B, C with the model names
 removed, scores each from 1 to 10, and names a winner. The tool maps the labels back
 to models and returns a ranked table, the judge's reasoning, and every answer. When the
-judge supports structured output (the default Opus 5.5 does), the verdict is requested
+judge supports structured output (the default Opus 5.6 does), the verdict is requested
 against a schema whose `winner` can only be one of the labels, so it always parses. Pass
 `criteria` to change what is scored and `synthesize: true` to also get one merged
 answer. A candidate that fails is listed under **Failed** and the rest are still

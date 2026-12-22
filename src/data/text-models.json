@@ -52,14 +52,14 @@
     }
   },
   {
-    "id": "us.anthropic.claude-opus-5-5",
-    "name": "Claude Opus 5.5",
+    "id": "us.anthropic.claude-opus-5-6",
+    "name": "Claude Opus 5.6",
     "provider": "Anthropic",
     "useCase": "Recommended starting point, 1M context, thinking always on (effort defaults to medium)",
     "aliases": [
       "claude-opus",
-      "opus-5.5",
-      "claude-opus-5.5"
+      "opus-5.6",
+      "claude-opus-5.6"
     ],
     "capabilities": [
       "text",
@@ -78,13 +78,13 @@
     }
   },
   {
-    "id": "us.anthropic.claude-opus-5",
-    "name": "Claude Opus 5",
+    "id": "us.anthropic.claude-opus-5-5",
+    "name": "Claude Opus 5.5",
     "provider": "Anthropic",
     "useCase": "Previous-gen Opus, 1M context",
     "aliases": [
-      "opus-5",
-      "claude-opus-5"
+      "opus-5.5",
+      "claude-opus-5.5"
     ],
     "capabilities": [
       "text",
@@ -98,8 +98,8 @@
     "noTemperature": true,
     "effort": true,
     "price": {
-      "input": 5.5,
-      "output": 27.5
+      "input": 4.4,
+      "output": 22
     }
   },
   {
@@ -125,14 +125,14 @@
     }
   },
   {
-    "id": "us.anthropic.claude-sonnet-5-5",
-    "name": "Claude Sonnet 5.5",
+    "id": "us.anthropic.claude-sonnet-5-6",
+    "name": "Claude Sonnet 5.6",
     "provider": "Anthropic",
     "useCase": "Best combination of speed and intelligence, 1M context",
     "aliases": [
       "claude-sonnet",
-      "sonnet-5.5",
-      "claude-sonnet-5.5"
+      "sonnet-5.6",
+      "claude-sonnet-5.6"
     ],
     "capabilities": [
       "text",
@@ -151,12 +151,13 @@
     }
   },
   {
-    "id": "us.anthropic.claude-sonnet-5",
-    "name": "Claude Sonnet 5",
+    "id": "us.anthropic.claude-sonnet-5-5",
+    "name": "Claude Sonnet 5.5",
     "provider": "Anthropic",
     "useCase": "Previous-gen balanced, 1M context",
     "aliases": [
-      "claude-sonnet-5"
+      "sonnet-5.5",
+      "claude-sonnet-5.5"
     ],
     "capabilities": [
       "text",

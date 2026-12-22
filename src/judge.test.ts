@@ -68,7 +68,7 @@ test("runJudge sends anonymous answers to the judge and maps the winner back", a
   const calls: ConverseOptions[] = [];
   const ask = async (o: ConverseOptions): Promise<ConverseResult> => {
     calls.push(o);
-    if (o.modelId === "us.anthropic.claude-opus-5-5") {
+    if (o.modelId === "us.anthropic.claude-opus-5-6") {
       return fakeResult(o.modelId, '{"scores":{"A":3,"B":8},"winner":"B","reasoning":"B is correct."}');
     }
     return fakeResult(o.modelId, o.modelId.includes("nova") ? "nova says 4" : "kimi says 5");
@@ -112,8 +112,8 @@ test("a structured-output judge gets the verdict schema; candidates get effort",
   // Haiku 5.5 takes effort; Nova Pro does not, so it runs without it instead of failing.
   assert.deepEqual(calls.slice(0, 2).map((c) => c.effort), ["low", undefined]);
   assert.equal(calls.slice(0, 2).some((c) => c.schema), false, "candidates answer in free text");
-  assert.equal(calls[2].modelId, "us.anthropic.claude-opus-5-5");
-  assert.ok(calls[2].schema, "Opus 5.5 supports structured output, so the judge call carries the schema");
+  assert.equal(calls[2].modelId, "us.anthropic.claude-opus-5-6");
+  assert.ok(calls[2].schema, "Opus 5.6 supports structured output, so the judge call carries the schema");
 
   // Nova Pro rejects outputConfig, so as a judge it is asked for JSON in the prompt only.
   calls.length = 0;
@@ -168,7 +168,7 @@ test("a failed judge call still returns the candidate answers", async () => {
   const text = formatJudgeReport(
     await runJudge({ models: ["kimi", "nova-pro"], prompt: "q" }, ask, keepOrder),
   );
-  assert.match(text, /Judge Claude Opus 5\.5 \(Anthropic\) failed/);
+  assert.match(text, /Judge Claude Opus 5\.6 \(Anthropic\) failed/);
   assert.match(text, /answer from amazon\.nova-pro-v1:0/);
 });
 
@@ -180,7 +180,7 @@ test("level supplies the candidates, models wins over it, and the judge stays th
   };
   await runJudge({ level: "cheap", prompt: "q" }, ask, keepOrder);
   assert.deepEqual(calls.slice(0, 3).map((c) => c.modelId), LEVELS.cheap.map(resolveModelId));
-  assert.equal(calls[3].modelId, "us.anthropic.claude-opus-5-5");
+  assert.equal(calls[3].modelId, "us.anthropic.claude-opus-5-6");
 
   calls.length = 0;
   await runJudge({ models: ["kimi", "nova-pro"], level: "intense", prompt: "q" }, ask, keepOrder);

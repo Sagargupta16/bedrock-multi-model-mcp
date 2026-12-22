@@ -37,23 +37,23 @@ test("aliases are unique across all models", () => {
 });
 
 test("resolveModelId maps alias to id, passes through full ids", () => {
-  assert.equal(resolveModelId("claude-sonnet"), "us.anthropic.claude-sonnet-5-5");
-  assert.equal(resolveModelId("CLAUDE-SONNET"), "us.anthropic.claude-sonnet-5-5");
+  assert.equal(resolveModelId("claude-sonnet"), "us.anthropic.claude-sonnet-5-6");
+  assert.equal(resolveModelId("CLAUDE-SONNET"), "us.anthropic.claude-sonnet-5-6");
   assert.equal(resolveModelId("some.unknown.model-id"), "some.unknown.model-id");
 });
 
 test("getModelInfo returns metadata for known ids", () => {
-  const info = getModelInfo("us.anthropic.claude-opus-5");
-  assert.equal(info?.name, "Claude Opus 5");
+  const info = getModelInfo("us.anthropic.claude-opus-5-6");
+  assert.equal(info?.name, "Claude Opus 5.6");
   assert.equal(info?.noTemperature, true);
 });
 
-test("bare-tier Claude aliases point at the 5.5 generation", () => {
+test("bare-tier Claude aliases point at the newest generation", () => {
   // Bare-tier aliases track the current model in each tier; version-pinned
-  // aliases (claude-opus-5, claude-opus-4.6) stay put so older models stay reachable.
-  assert.equal(resolveModelId("claude-opus"), "us.anthropic.claude-opus-5-5");
+  // aliases (claude-opus-5.5, claude-opus-4.6) stay put so older models stay reachable.
+  assert.equal(resolveModelId("claude-opus"), "us.anthropic.claude-opus-5-6");
   assert.equal(resolveModelId("claude-haiku"), "us.anthropic.claude-haiku-5-5");
-  assert.equal(resolveModelId("claude-opus-5"), "us.anthropic.claude-opus-5");
+  assert.equal(resolveModelId("claude-opus-5.5"), "us.anthropic.claude-opus-5-5");
   assert.equal(resolveModelId("claude-opus-4.6"), "us.anthropic.claude-opus-4-6-v1");
 });
 
@@ -108,7 +108,7 @@ test("version-pinned aliases keep the previous generation reachable", () => {
   // not. Fable 5 left the registry in 0.8.0, two versions behind Fable 5.2.
   assert.equal(resolveModelId("claude-sonnet-4.6"), "us.anthropic.claude-sonnet-4-6");
   assert.equal(resolveModelId("claude-fable-5.1"), "us.anthropic.claude-fable-5-1");
-  assert.equal(resolveModelId("claude-sonnet-5"), "us.anthropic.claude-sonnet-5");
+  assert.equal(resolveModelId("claude-sonnet-5.5"), "us.anthropic.claude-sonnet-5-5");
   assert.equal(resolveModelId("claude-haiku-4.5"), "us.anthropic.claude-haiku-4-5-20251001-v1:0");
 });
 
@@ -119,7 +119,8 @@ test("effort is flagged exactly on the models that accepted it live", () => {
   // returned "This model doesn't support the effort field". The Gemma 4 models
   // (bedrock-mantle reasoning_effort) took low to xhigh on 2026-11-01. Fable 5.2,
   // GPT-6 Astra and GPT-6 Luna answered at low and at max on 2026-11-10, and
-  // GPT-6.2 Astra and GPT-6.2 Sol on 2026-11-20.
+  // GPT-6.2 Astra and GPT-6.2 Sol on 2026-11-20, and Opus 5.6 and Sonnet 5.6
+  // answered at every level on 2026-12-22.
   const accepted = new Set([
     "us.openai.gpt-6.2-astra",
     "us.openai.gpt-6-luna",
@@ -176,15 +177,16 @@ test("noTemperature is set exactly on the entries that rejected temperature live
   // model doesn't support the temperature field", while MiniMax M2.5, Nemotron 3
   // Super, Ministral 3, Magistral Small and Qwen3 Next answered with it set.
   // On 2026-11-10 Fable 5.2, GPT-6 Astra and GPT-6 Luna rejected it the same way,
-  // and on 2026-11-20 so did GPT-6.2 Astra and GPT-6.2 Sol.
+  // and on 2026-11-20 so did GPT-6.2 Astra and GPT-6.2 Sol. Opus 5.6 and
+  // Sonnet 5.6 rejected it on 2026-12-22.
   for (const id of [
     "us.anthropic.claude-opus-5-5",
     "us.anthropic.claude-sonnet-5-5",
     "us.anthropic.claude-haiku-5-5",
     "us.anthropic.claude-fable-5-2",
     "us.anthropic.claude-fable-5-1",
-    "us.anthropic.claude-opus-5",
-    "us.anthropic.claude-sonnet-5",
+    "us.anthropic.claude-opus-5-6",
+    "us.anthropic.claude-sonnet-5-6",
     "us.openai.gpt-6.2-astra",
     "us.openai.gpt-6-luna",
     "us.openai.gpt-6.2-sol",

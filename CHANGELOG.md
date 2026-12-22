@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.10.0] - 2026-12-22
+
+### Added
+
+- Claude Opus 5.6 (`us.anthropic.claude-opus-5-6`) and Claude Sonnet 5.6 (`us.anthropic.claude-sonnet-5-6`), on Bedrock since 2026-12-21. Both were live-probed on 2026-12-22: they take `schema` and `effort` from `low` to `max`, and reject `temperature`, so they are flagged `noTemperature`.
+
+### Changed
+
+- **Breaking:** bare `claude-opus` and `claude-sonnet` now resolve to the 5.6 models, and so does the default judge of `bedrock_judge`. `claude-opus-5.5` and `claude-sonnet-5.5` keep the previous models reachable.
+
+### Removed
+
+- **Breaking:** Claude Opus 5 (`claude-opus-5`) and Claude Sonnet 5 (`claude-sonnet-5`), now two versions behind.
+
+### Security
+
+- `cross-spawn` 7.0.6 -> 7.1.2 in the lockfile (3 advisories, Windows command and argument injection), pulled in by `@modelcontextprotocol/sdk`. `npm audit` reports 0 vulnerabilities.
+
+### Known
+
+- AWS lists all 3 Stability image models and all 13 Stability editing services as Legacy (end of life 2027-05-09). They are still in the registry, so `bedrock_generate_image` and `bedrock_edit_image` keep working for accounts that already use them.
+
 ## [0.9.0] - 2026-11-20
 
 ### Added

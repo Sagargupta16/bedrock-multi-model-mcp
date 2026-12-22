@@ -771,6 +771,54 @@
         "global.zai.glm-5.3"
       ],
       "reason": "eligible customers only; every call throttled on the test account"
+    },
+    {
+      "card": "model-card-zai-glm-5-4",
+      "name": "GLM 5.4",
+      "ids": [
+        "zai.glm-5.4"
+      ],
+      "reason": "eligible customers only; model identifier invalid on the probe account 2026-12-22"
+    },
+    {
+      "card": "model-card-openai-gpt-daybreak-blue-6-sol",
+      "name": "Daybreak Blue: GPT-6 Sol",
+      "ids": [
+        "openai.gpt-daybreak-blue-6-sol"
+      ],
+      "reason": "eligible customers only; model identifier invalid on the probe account 2026-12-22"
+    },
+    {
+      "card": "model-card-openai-gpt-daybreak-blue-6-luna",
+      "name": "Daybreak Blue: GPT-6 Luna",
+      "ids": [
+        "openai.gpt-daybreak-blue-6-luna"
+      ],
+      "reason": "eligible customers only (Daybreak access)"
+    },
+    {
+      "card": "model-card-openai-gpt-6-cyber",
+      "name": "Daybreak Red: GPT-6 Cyber",
+      "ids": [
+        "openai.gpt-6-cyber"
+      ],
+      "reason": "eligible customers only (Daybreak access)"
+    },
+    {
+      "card": "model-card-anthropic-claude-opus-5",
+      "name": "Claude Opus 5",
+      "ids": [
+        "anthropic.claude-opus-5"
+      ],
+      "reason": "removed in 0.10.0: two versions behind"
+    },
+    {
+      "card": "model-card-anthropic-claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "ids": [
+        "anthropic.claude-sonnet-5"
+      ],
+      "reason": "removed in 0.10.0: two versions behind"
     }
   ]
 }
