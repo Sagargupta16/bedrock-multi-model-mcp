@@ -55,7 +55,7 @@ npm run lint     # tsc --noEmit
 - `src/models.ts` -- loads + validates registry data, resolves aliases.
 - `src/types.ts` -- Zod schemas the registries are validated against at load time.
 - `src/bedrock/client.ts` -- shared region/auth config, one cached SDK client per region, and the empty-bearer-token guard.
-- `scripts/check-lifecycle.mjs` + `.github/workflows/lifecycle.yml` -- weekly (and on registry PRs) check that no registry model is Legacy or EOL on AWS.
+- `scripts/check-lifecycle.mjs` + `.github/workflows/lifecycle.yml` -- weekly (and on registry PRs) check that no registry model is Legacy or EOL on AWS. `scripts/lifecycle-allow.json` lists the 16 Stability entries kept until their 2027-05-09 EOL (his call, 2026-12-22); on that day the check fails and they come out.
 - `src/judge.ts` -- bedrock_judge: shuffled blind labels, judge prompt, verdict parsing, report formatting.
 - `src/panel.ts` -- bedrock_panel: role presets, the three `level` panels (aliases, checked against the registry by `panel.test.ts`), each model's single-message view of the discussion, sequential rounds, optional moderator summary. `converse()` takes one prompt string, so own turns are marked `(you)` inside the user message instead of being assistant turns.
 - `server.json` + `.github/workflows/release.yml` -- MCP Registry metadata and the tag-triggered npm + registry publish (OIDC, no stored tokens). The npm step skips a version npm already has, and a read-only step waits until npm serves the version before `mcp-publisher publish` (the registry rejected v0.7.1 two seconds after npm publish).

@@ -27,7 +27,7 @@ All notable changes to this project will be documented in this file.
 
 ### Known
 
-- AWS lists all 3 Stability image models and all 13 Stability editing services as Legacy (end of life 2027-05-09). They are still in the registry, so `bedrock_generate_image` and `bedrock_edit_image` keep working for accounts that already use them.
+- AWS lists all 3 Stability image models and all 13 Stability editing services as Legacy (end of life 2027-05-09). They are still in the registry, so `bedrock_generate_image` and `bedrock_edit_image` keep working for accounts that already use them. `npm run lifecycle` allows the 16 ids listed in `scripts/lifecycle-allow.json` until that date and still fails on any other Legacy model.
 
 ## [0.9.0] - 2026-11-20
 

@@ -1,0 +1,85 @@
+{
+  "note": "Legacy models kept on purpose until their end-of-life date; scripts/check-lifecycle.mjs fails on each from that day on. An entry needs the maintainer to agree: the default is to remove a Legacy model.",
+  "allow": [
+    {
+      "id": "stability.stable-image-ultra-v1:1",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "stability.sd3-5-large-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "stability.stable-image-core-v1:1",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-image-inpaint-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-outpaint-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-image-erase-object-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-image-remove-background-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-image-search-replace-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-image-search-recolor-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-fast-upscale-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-conservative-upscale-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-creative-upscale-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-image-control-sketch-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-image-control-structure-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-image-style-guide-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    },
+    {
+      "id": "us.stability.stable-style-transfer-v1:0",
+      "until": "2027-05-09",
+      "reason": "Stability AI image models and services went Legacy together and Bedrock has no Active image model (decided 2026-12-22)"
+    }
+  ]
+}

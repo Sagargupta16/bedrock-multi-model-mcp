@@ -31,7 +31,8 @@ until a probe confirms it.
 
 AWS lists every Stability AI image model and image-editing service as Legacy, with end of
 life on 2027-05-09. New accounts cannot use Legacy models, so `bedrock_generate_image` and
-`bedrock_edit_image` work only for accounts that already use them.
+`bedrock_edit_image` work only for accounts that already use them. The weekly lifecycle
+check allows these 16 entries until that date ([`scripts/lifecycle-allow.json`](scripts/lifecycle-allow.json)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/demo/judge-dark.svg">

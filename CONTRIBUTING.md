@@ -75,7 +75,9 @@ Before a new model ID lands:
    Legacy models months before their EOL date. Run `npm run lifecycle`, which checks
    every registry id against AWS's public lifecycle page with no credentials; CI runs it
    weekly and on every PR that touches `src/data/`. `src/models.test.ts` bans the IDs
-   already retired.
+   already retired. The exceptions are the ids in
+   [`scripts/lifecycle-allow.json`](scripts/lifecycle-allow.json), each kept until the date
+   given there; adding one is the maintainer's call.
 
 7. **Set its price.** A text model gets a `price` (`input` and `output`, USD per 1M tokens)
    from the AWS Price List bulk files for us-east-1 (the `AmazonBedrockFoundationModels`
