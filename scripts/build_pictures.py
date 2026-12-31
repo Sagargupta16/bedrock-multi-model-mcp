@@ -564,7 +564,7 @@ INSTALL = Install(
         ("ok", f"bedrock: npx -y {PACKAGE} - Connected"),
     ],
     lands=f"{len(TOOLS)} tools, on your own AWS account",
-    items=[*SHOWN, (f"{len(TOOLS) - len(SHOWN)} more", "images, video, embeddings")],
+    items=[*SHOWN, (f"{len(TOOLS) - len(SHOWN)} more", "media, embeddings, checks")],
     pick=1,
     title="Add it once",
     request="ask qwen and nova for is_palindrome(s)",

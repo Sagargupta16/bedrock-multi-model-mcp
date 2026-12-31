@@ -49,7 +49,7 @@ model call to your account.
 3. **One key for all of them.** Every text model goes through the Converse API, except Gemma 4, which
    Bedrock serves only on its `bedrock-mantle` endpoint. With a profile or role instead of a key,
    everything but Gemma 4 works.
-4. **The answers come back side by side**, each with tokens, estimated cost and time. A model that fails
+4. **The answers come back side by side**, each with tokens, time and, where the model has a list price, an estimated cost. A model that fails
    reports its own error and the rest still answer; Kimi K3.1 was rate-limited like this on
    2026-12-22. Then your agent decides, or a judge model that does not see who wrote what.
 
@@ -142,8 +142,9 @@ text tool works with them, side by side with Converse models in `bedrock_compare
 `bedrock_judge`. They need `AWS_BEARER_TOKEN_BEDROCK`: AWS also accepts SigV4 on that
 endpoint, but this server does not sign mantle requests.
 
-Listed on Bedrock but not in the registry, with the reasons in
-[`scripts/model-skips.json`](scripts/model-skips.json): older generations, GLM 5.3 and 5.4, Claude Mythos and the Daybreak
+Listed on Bedrock but not in the registry ([`scripts/model-skips.json`](scripts/model-skips.json)
+has the full list, with the reasons): older generations, other model types such as rerank and
+speech, GLM 5.3 and 5.4, Claude Mythos and the Daybreak
 GPT-6 models (access is gated per account; GLM 5.3 and Mythos 5.1 failed the 2026-11-01
 probe, GLM 5.4 and Daybreak Blue Sol the 2026-12-22 one), and Grok 4.3 (answers
 on bedrock-mantle, but Grok 4.7 supersedes it). AWS lists no Active Meta model.
@@ -259,8 +260,9 @@ profile (`us.stability.*`) from us-west-2.
 | `style-guide` | Stable Image Style Guide | `prompt` | `fidelity`, `aspect_ratio` |
 | `style-transfer` | Stable Image Style Transfer | `style_image_path` | `prompt`, `composition_fidelity`, `style_strength`, `change_strength` |
 
-Most also take `negative_prompt`, `seed` and `style_preset`, and `output_format` (`png`, `jpeg`
-or `webp`) works for all of them. A field the operation does
+Most also take `negative_prompt`, `seed` and `style_preset`, and all of them take
+`output_format` (`png`, `jpeg` or `webp`). Keep the upscalers on `webp`, their default: their PNG
+can pass Bedrock's 16 MB response limit. A field the operation does
 not take, or a missing required one, is refused before the call is billed. Without
 `mask_path`, `inpaint` and `erase` use the input image's alpha channel as the mask. Only
 PNG, JPEG and WebP files are read and sent, so a mistyped path never ships some other
@@ -636,7 +638,7 @@ Gemma 4 needs the Bedrock API key.
 
 ## Usage Examples
 
-Ask in your own words, or name the tool as here. Each section has the ask and the rules of that tool.
+Ask in your own words, or name the tool as here. Each section has an example ask, most with the rules of that tool.
 
 <details open>
 <summary><b>Ask a single model</b></summary>
