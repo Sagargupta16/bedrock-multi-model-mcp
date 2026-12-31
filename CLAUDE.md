@@ -16,6 +16,7 @@ npm test         # builds, then node --test on dist/
 - Tests run the compiled `dist/`, and `tsc` never deletes outputs. After removing a source file run `npm run clean`, or its stale `*.test.js` keeps running.
 - A running server reads `dist/data/`, not `src/data/`: run `npm run build` after editing a registry JSON.
 - Billed: `npm run benchmark`, `bedrock_doctor` and every live tool call. `benchmark` also rewrites the README block between `<!-- benchmark:start -->` and `<!-- benchmark:end -->`; do not edit that block by hand. `node scripts/benchmark.mjs --from docs/benchmark/results.json` only re-renders the table.
+- `python scripts/build_pictures.py` draws the README pictures in `docs/readme/` from `src/` and `docs/benchmark/results.json`; never edit those SVGs. Run it after a change to a tool, the text registry or a README count: it stops when one no longer fits.
 - Free, no credentials: `npm run lifecycle` (every registry id against AWS's Legacy and end-of-life page) and `npm run new-models` (model cards neither in the catalog nor in `scripts/model-skips.json`; exit 2 when too many pages failed to fetch).
 
 ## Not visible in the code
