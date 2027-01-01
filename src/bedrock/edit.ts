@@ -5,7 +5,7 @@ import { isNetworkPath } from "../files.js";
 import { loadRegistry } from "../models.js";
 import { ImageEditModelSchema, type EditField, type ImageEditModel } from "../types.js";
 import { getClient } from "./client.js";
-import { firstImage, saveImage } from "./image.js";
+import { checkOutputDir, firstImage, saveImage } from "./image.js";
 
 // Stability AI Image Services: thirteen InvokeModel endpoints that take an input
 // image (inpaint, outpaint, erase, upscale, control, style). Catalog loaded and
@@ -131,6 +131,7 @@ export async function editImage(options: EditOptions): Promise<EditResult> {
     throw new Error(`Unknown edit operation "${options.operation}". Available: ${known}`);
   }
 
+  checkOutputDir(options.outputDir);
   const format = options.outputFormat ?? model.outputFormat ?? "png";
   const body = buildEditBody(
     model,

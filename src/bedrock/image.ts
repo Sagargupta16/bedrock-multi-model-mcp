@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { access, constants, mkdir, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
+import { isNetworkPath } from "../files.js";
 import { indexByAlias, loadRegistry } from "../models.js";
 import { ImageModelSchema, type ImageModel } from "../types.js";
 import { getClient } from "./client.js";
@@ -58,6 +59,12 @@ async function isWritable(dir: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+// For the output_dir a tool call passes, checked before the billed call: a network
+// path would send the user's Windows credentials to the host it names.
+export function checkOutputDir(dir: string | undefined): void {
+  if (dir && isNetworkPath(dir)) throw new Error(`${dir}: network and device paths are refused`);
 }
 
 async function resolveOutputDir(explicit?: string): Promise<string> {
@@ -121,6 +128,8 @@ export async function generateImage(options: ImageOptions): Promise<ImageResult>
   const modelId = entry?.id ?? options.model;
   const width = options.width ?? 1024;
   const height = options.height ?? 1024;
+
+  checkOutputDir(options.outputDir);
 
   const start = Date.now();
   const command = new InvokeModelCommand({

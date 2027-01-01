@@ -17,12 +17,17 @@ export async function mantleChat(
   input: ConverseCommandInput & { modelId: string },
   signal?: AbortSignal,
 ): Promise<ModelReply> {
-  const token = process.env.AWS_BEARER_TOKEN_BEDROCK;
+  const token = process.env.AWS_BEARER_TOKEN_BEDROCK?.trim();
   if (!token) {
     throw new Error(
       `${input.modelId} is served only on the bedrock-mantle endpoint, which this server calls with a ` +
         "Bedrock API key. Set AWS_BEARER_TOKEN_BEDROCK.",
     );
+  }
+
+  // fetch quotes a header value it rejects, which would put the key in the tool's error text.
+  if (/[^\x20-\x7e]/.test(token)) {
+    throw new Error("AWS_BEARER_TOKEN_BEDROCK holds a line break or another character an HTTP header cannot carry.");
   }
 
   const jsonSchema = input.outputConfig?.textFormat?.structure?.jsonSchema;

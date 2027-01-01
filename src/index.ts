@@ -505,7 +505,8 @@ server.registerTool(
       seed: z.number().int().nonnegative().optional().describe("Random seed for reproducible results"),
       output_dir: z.string().optional().describe(
         "Directory to save the image. Absolute or relative to cwd. " +
-        "Auto-created if missing. Overrides BEDROCK_MCP_OUTPUT_DIR and default resolution."
+        "Auto-created if missing. Overrides BEDROCK_MCP_OUTPUT_DIR and default resolution. " +
+        "Network and device paths are refused."
       ),
     },
     annotations: { openWorldHint: true },
