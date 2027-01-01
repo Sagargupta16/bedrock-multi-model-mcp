@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.10.1] - 2027-01-01
+
+### Security
+
+- `bedrock_generate_image` and `bedrock_edit_image` check `output_dir` the way input paths are checked: a network or device path is refused before any billed call. `BEDROCK_MCP_OUTPUT_DIR` is not affected.
+- A malformed `AWS_BEARER_TOKEN_BEDROCK` no longer appears in the error text of a bedrock-mantle call (Gemma 4).
+
 ## [0.10.0] - 2026-12-22
 
 ### Added
